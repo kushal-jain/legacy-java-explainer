@@ -1,0 +1,7 @@
+{
+  "name": "legacy-java-explainer",
+  "description": "Trace a button click in an old Spring, JSP and jQuery app down to the SQL it runs.",
+  "version": "0.1.0",
+  "author": { "name": "Kushal" },
+  "license": "MIT"
+}

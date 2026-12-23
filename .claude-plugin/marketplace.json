@@ -1,0 +1,8 @@
+{
+  "name": "legacy-java-explainer",
+  "owner": { "name": "Kushal" },
+  "description": "Understand old Spring, JSP and jQuery apps.",
+  "plugins": [
+    { "name": "legacy-java-explainer", "source": "./", "description": "Trace a button click down to the SQL it runs." }
+  ]
+}

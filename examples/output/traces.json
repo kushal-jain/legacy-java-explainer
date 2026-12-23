@@ -1,0 +1,246 @@
+{
+  "traces": [
+    {
+      "page": "src/main/webapp/WEB-INF/jsp/orders.jsp",
+      "action": "submit form “Search”",
+      "where": "src/main/webapp/WEB-INF/jsp/orders.jsp:8",
+      "script": [],
+      "request": "GET /app/orders/search",
+      "request_where": "src/main/webapp/WEB-INF/jsp/orders.jsp:8",
+      "endpoint": "GET /orders/search",
+      "handler": "OrderController.search",
+      "handler_where": "src/main/java/com/example/shopdesk/web/OrderController.java:17",
+      "status": "sql",
+      "reason": "",
+      "paths": [
+        {
+          "frames": [
+            {
+              "layer": "controller",
+              "name": "OrderController.search",
+              "where": "src/main/java/com/example/shopdesk/web/OrderController.java:17"
+            },
+            {
+              "layer": "code",
+              "name": "OrderServiceImpl.search",
+              "where": "src/main/java/com/example/shopdesk/service/OrderServiceImpl.java:17",
+              "called_at": 18
+            },
+            {
+              "layer": "code",
+              "name": "JdbcOrderDao.find",
+              "where": "src/main/java/com/example/shopdesk/dao/JdbcOrderDao.java:13",
+              "called_at": 18
+            }
+          ],
+          "sql": "SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id WHERE c.name LIKE ?",
+          "tables": [
+            "ORDERS",
+            "CUSTOMERS"
+          ],
+          "sql_where": "src/main/java/com/example/shopdesk/dao/JdbcOrderDao.java:14"
+        }
+      ],
+      "tables": [
+        "CUSTOMERS",
+        "ORDERS"
+      ]
+    },
+    {
+      "page": "src/main/webapp/WEB-INF/jsp/orders.jsp",
+      "action": "click “Refund”",
+      "where": "src/main/webapp/WEB-INF/jsp/orders.jsp:12",
+      "script": [
+        {
+          "layer": "script",
+          "name": "refund()",
+          "where": "src/main/webapp/js/orders.js:20"
+        }
+      ],
+      "request": "POST /app/orders/refund",
+      "request_where": "src/main/webapp/js/orders.js:21",
+      "endpoint": "POST /orders/refund",
+      "handler": "OrderController.refund",
+      "handler_where": "src/main/java/com/example/shopdesk/web/OrderController.java:31",
+      "status": "sql",
+      "reason": "",
+      "paths": [
+        {
+          "frames": [
+            {
+              "layer": "controller",
+              "name": "OrderController.refund",
+              "where": "src/main/java/com/example/shopdesk/web/OrderController.java:31"
+            },
+            {
+              "layer": "code",
+              "name": "OrderServiceImpl.refund",
+              "where": "src/main/java/com/example/shopdesk/service/OrderServiceImpl.java:26",
+              "called_at": 32
+            },
+            {
+              "layer": "code",
+              "name": "RefundMapper.insertRefund",
+              "where": "src/main/java/com/example/shopdesk/dao/RefundMapper.java:4",
+              "called_at": 27
+            }
+          ],
+          "sql": "INSERT INTO refunds (order_id, created_at) VALUES (#{orderId}, NOW())",
+          "tables": [
+            "REFUNDS"
+          ],
+          "sql_where": "src/main/resources/mappers/RefundMapper.xml:4"
+        }
+      ],
+      "tables": [
+        "REFUNDS"
+      ]
+    },
+    {
+      "page": "src/main/webapp/WEB-INF/jsp/orders.jsp",
+      "action": "link “Monthly report”",
+      "where": "src/main/webapp/WEB-INF/jsp/orders.jsp:13",
+      "script": [],
+      "request": "GET /app/report.do",
+      "request_where": "src/main/webapp/WEB-INF/jsp/orders.jsp:13",
+      "endpoint": "ANY /report.do",
+      "handler": "ReportController.handleRequestInternal",
+      "handler_where": "src/main/webapp/WEB-INF/shop-servlet.xml:13",
+      "status": "sql",
+      "reason": "",
+      "paths": [
+        {
+          "frames": [
+            {
+              "layer": "controller",
+              "name": "ReportController.handleRequestInternal",
+              "where": "src/main/java/com/example/shopdesk/web/ReportController.java:18"
+            },
+            {
+              "layer": "code",
+              "name": "ArchiveOrderDao.find",
+              "where": "src/main/java/com/example/shopdesk/dao/ArchiveOrderDao.java:8",
+              "called_at": 19
+            }
+          ],
+          "sql": "SELECT * FROM orders_archive WHERE order_year = ?",
+          "tables": [
+            "ORDERS_ARCHIVE"
+          ],
+          "sql_where": "src/main/java/com/example/shopdesk/dao/ArchiveOrderDao.java:9"
+        }
+      ],
+      "tables": [
+        "ORDERS_ARCHIVE"
+      ]
+    },
+    {
+      "page": "src/main/webapp/WEB-INF/jsp/orders.jsp",
+      "action": "link “Track parcel”",
+      "where": "src/main/webapp/WEB-INF/jsp/orders.jsp:14",
+      "script": [],
+      "request": "GET {*}",
+      "request_where": "src/main/webapp/WEB-INF/jsp/orders.jsp:14",
+      "endpoint": null,
+      "status": "no-endpoint",
+      "reason": "the URL is built at run time",
+      "paths": [],
+      "tables": []
+    },
+    {
+      "page": "src/main/webapp/js/orders.js",
+      "action": "click “Cancel order” (#cancelBtn)",
+      "where": "src/main/webapp/js/orders.js:4",
+      "script": [
+        {
+          "layer": "script",
+          "name": "cancelOrder()",
+          "where": "src/main/webapp/js/orders.js:11"
+        }
+      ],
+      "request": "POST /app/orders/{*}/cancel",
+      "request_where": "src/main/webapp/js/orders.js:12",
+      "endpoint": "POST /orders/{id}/cancel",
+      "handler": "OrderController.cancel",
+      "handler_where": "src/main/java/com/example/shopdesk/web/OrderController.java:24",
+      "status": "sql",
+      "reason": "",
+      "paths": [
+        {
+          "frames": [
+            {
+              "layer": "controller",
+              "name": "OrderController.cancel",
+              "where": "src/main/java/com/example/shopdesk/web/OrderController.java:24"
+            },
+            {
+              "layer": "code",
+              "name": "OrderServiceImpl.cancel",
+              "where": "src/main/java/com/example/shopdesk/service/OrderServiceImpl.java:21",
+              "called_at": 25
+            },
+            {
+              "layer": "code",
+              "name": "JdbcOrderDao.updateStatus",
+              "where": "src/main/java/com/example/shopdesk/dao/JdbcOrderDao.java:20",
+              "called_at": 22
+            }
+          ],
+          "sql": "UPDATE orders SET status = ? WHERE id = ?",
+          "tables": [
+            "ORDERS"
+          ],
+          "sql_where": "src/main/java/com/example/shopdesk/dao/JdbcOrderDao.java:9"
+        },
+        {
+          "frames": [
+            {
+              "layer": "controller",
+              "name": "OrderController.cancel",
+              "where": "src/main/java/com/example/shopdesk/web/OrderController.java:24"
+            },
+            {
+              "layer": "code",
+              "name": "OrderServiceImpl.cancel",
+              "where": "src/main/java/com/example/shopdesk/service/OrderServiceImpl.java:21",
+              "called_at": 25
+            },
+            {
+              "layer": "code",
+              "name": "OrderServiceImpl.releaseStock",
+              "where": "src/main/java/com/example/shopdesk/service/OrderServiceImpl.java:30",
+              "called_at": 23
+            },
+            {
+              "layer": "code",
+              "name": "JdbcOrderDao.releaseStock",
+              "where": "src/main/java/com/example/shopdesk/dao/JdbcOrderDao.java:24",
+              "called_at": 31
+            }
+          ],
+          "sql": "{call release_stock(?)}",
+          "tables": [
+            "RELEASE_STOCK"
+          ],
+          "sql_where": "src/main/java/com/example/shopdesk/dao/JdbcOrderDao.java:25"
+        }
+      ],
+      "tables": [
+        "ORDERS",
+        "RELEASE_STOCK"
+      ]
+    }
+  ],
+  "uncalled": [
+    {
+      "endpoint": "GET /orders/export",
+      "where": "src/main/java/com/example/shopdesk/web/OrderController.java:37"
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "java_classes": 8,
+    "pages": 2,
+    "endpoints": 5
+  }
+}

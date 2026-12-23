@@ -1,0 +1,17 @@
+<beans xmlns="http://www.springframework.org/schema/beans">
+  <bean id="orderDao" class="com.example.shopdesk.dao.JdbcOrderDao"/>
+  <bean id="archiveOrderDao" class="com.example.shopdesk.dao.ArchiveOrderDao"/>
+  <bean id="orderService" class="com.example.shopdesk.service.OrderServiceImpl">
+    <property name="orderDao" ref="orderDao"/>
+  </bean>
+  <bean id="reportController" class="com.example.shopdesk.web.ReportController">
+    <property name="orderDao" ref="archiveOrderDao"/>
+  </bean>
+  <bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+      <props>
+        <prop key="/report.do">reportController</prop>
+      </props>
+    </property>
+  </bean>
+</beans>

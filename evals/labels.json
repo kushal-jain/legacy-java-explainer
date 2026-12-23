@@ -1,0 +1,17 @@
+[
+  {
+    "name": "TyCoding/ssm", "commit": "1cf3064d4a258b67bbfa30c421ea663792b552df", "actions": 22,
+    "tables": {
+      "/customer/toSavePage": [], "/customer/toListPage": [], "/user/index": [],
+      "/user/login": ["TB_USER"], "/customer/findByPage": ["TB_CUSTOMER"], "/customer/findById": ["TB_CUSTOMER"],
+      "/customer/save": ["TB_CUSTOMER"], "/customer/update": ["TB_CUSTOMER"], "/customer/delete": ["TB_CUSTOMER"]
+    }
+  },
+  {
+    "name": "codingXiaxw/seckill", "commit": "fd24d99d232424cd141e64600b277fb8cf3950e2", "actions": 4,
+    "tables": {
+      "/seckill/time/now": [], "/seckill/{seckillId}/exposer": ["SECKILL"], "/seckill/{seckillId}/detail": ["SECKILL"],
+      "/seckill/{seckillId}/{md5}/execution": ["SECKILL", "SUCCESS_KILLED"]
+    }
+  }
+]
